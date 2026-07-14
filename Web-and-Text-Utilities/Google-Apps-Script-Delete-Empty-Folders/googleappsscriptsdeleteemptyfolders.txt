@@ -1,0 +1,11 @@
+function deleteEmptyFolders() {
+  var folders = DriveApp.getFolders();
+  while (folders.hasNext()) {
+    var folder = folders.next();
+    // Check if the folder has no files and no sub-folders
+    if (!folder.getFiles().hasNext() && !folder.getFolders().hasNext()) {
+      Logger.log("Trashing empty folder: " + folder.getName());
+      folder.setTrashed(true);
+    }
+  }
+}
